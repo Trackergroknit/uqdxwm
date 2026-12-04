@@ -1,0 +1,25 @@
+# Once a week, one pull request for the GitHub actions and one for the package's dependencies,
+# each with every update together. The actions are pinned to exact commits; Dependabot updates those too.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /.github/requirements      # the exact versions the tests and the build use
+    schedule:
+      interval: weekly
+    groups:
+      ci:
+        patterns: ["*"]

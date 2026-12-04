@@ -1,0 +1,98 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-lob-stream"
+version = "0.14.1"
+description = "Stream Level 2 order book and trade data from major crypto exchanges to local disk or GCS."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Goodness Chibueze Kalu", email = "drkalugoodness@gmail.com" }
+]
+keywords = ["cryptocurrency", "order-book", "LOB", "binance", "market-data", "streaming"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core dependencies -- always installed
+dependencies = [
+    "websockets>=12.0",
+    "pyarrow>=14.0",
+    "aiohttp>=3.9",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Install with: pip install crypto-lob-stream[gcs]
+gcs = [
+    "google-cloud-storage>=2.0",
+]
+# Faster event loop on Linux/macOS: pip install crypto-lob-stream[fast]
+fast = [
+    "uvloop>=0.19; sys_platform != 'win32'",
+]
+# The export command: pip install crypto-lob-stream[export]
+export = [
+    "polars>=1.0",
+    "tzdata; sys_platform == 'win32'",     # Windows has no time zone files of its own
+]
+# Features and stress events (the MAIC pipeline): pip install crypto-lob-stream[features]
+features = [
+    "polars>=1.0",
+    "numpy>=1.24",
+    "numba>=0.59",
+    "pyyaml>=6.0",
+    "tzdata; sys_platform == 'win32'",     # Windows has no time zone files of its own
+]
+# Downloading the published dataset: pip install crypto-lob-stream[hub]
+hub = [
+    "huggingface_hub>=0.23",
+]
+# Install everything
+all = [
+    "huggingface_hub>=0.23",
+    "google-cloud-storage>=2.0",
+    "uvloop>=0.19; sys_platform != 'win32'",
+    "polars>=1.0",
+    "numpy>=1.24",
+    "numba>=0.59",
+    "pyyaml>=6.0",
+    "tzdata; sys_platform == 'win32'",
+]
+
+[project.scripts]
+crypto-lob-stream = "crypto_lob_stream.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Goodie-Goody/crypto-lob-stream"
+Repository = "https://github.com/Goodie-Goody/crypto-lob-stream"
+Issues = "https://github.com/Goodie-Goody/crypto-lob-stream/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crypto_lob_stream*"]
+[tool.ruff]
+line-length = 120
+# The study's code is copied as is and must stay unchanged.
+extend-exclude = ["crypto_lob_stream/features/_maic"]
+force-exclude = true   # even when a file inside it is named directly
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# tests and tools set up paths or fixtures before importing, and keep tiny fixtures on one line
+"tests/*" = ["E402", "E702"]
+"tools/*" = ["E402", "E702"]
