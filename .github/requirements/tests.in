@@ -8,7 +8,7 @@ huggingface_hub>=0.23
 pytest
 python-dotenv>=1.0
 pyyaml>=6.0
-ruff==0.14.*
+ruff==0.17.*
 setuptools>=68
 uvloop>=0.19; sys_platform != 'win32'
 websockets>=12.0
